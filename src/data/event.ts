@@ -1,0 +1,237 @@
+export interface EventMeta {
+  date?: string;
+  time?: string;
+  venue?: string;
+}
+
+export interface AboutPillar {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface AboutSectionData {
+  heading: string;
+  lead: string;
+  paragraphs: string[];
+  pillars?: AboutPillar[];
+}
+
+export interface ProblemStatementItem {
+  title: string;
+  summary: string;
+}
+
+export interface ProblemStatementsData {
+  heading: string;
+  description: string;
+  statusLabel: string;
+  items?: ProblemStatementItem[];
+}
+
+export interface FormatRound {
+  title: string;
+  description: string;
+}
+
+export interface FormatSectionData {
+  participationMode?: string;
+  rounds: FormatRound[];
+  rules: string[];
+}
+
+export interface PrizeTier {
+  place: string;
+  reward: string;
+  teamReward?: string;
+  detail?: string;
+}
+
+export interface PrizesSectionData {
+  tiers: PrizeTier[];
+  note?: string;
+}
+
+export interface ScheduleItem {
+  time: string;
+  title: string;
+  description?: string;
+}
+
+export interface SponsorItem {
+  name: string;
+  url: string;
+  /**
+   * Path to the sponsor-provided logo asset in `public/logos/`.
+   * Do not recreate or alter sponsor logos without approval.
+   */
+  logoUrl?: string;
+  tier?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface SocialLink {
+  label: string;
+  url: string;
+}
+
+export interface ContactData {
+  email?: string;
+  socials?: SocialLink[];
+}
+
+export interface RegisterSectionData {
+  heading: string;
+  description: string;
+  buttonLabel: string;
+  pendingLabel: string;
+}
+
+export interface EventConfig {
+  name: string;
+  organizer: string;
+  description: string;
+  registrationUrl: string;
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
+  meta?: EventMeta;
+  about?: AboutSectionData;
+  problemStatements?: ProblemStatementsData;
+  format?: FormatSectionData;
+  prizes?: PrizesSectionData;
+  schedule?: ScheduleItem[];
+  sponsors?: SponsorItem[];
+  faqs?: FaqItem[];
+  register: RegisterSectionData;
+  contact?: ContactData;
+}
+
+const rawRegistrationUrl = import.meta.env.VITE_REGISTRATION_URL?.trim() ?? "";
+const registrationUrl =
+  rawRegistrationUrl &&
+  rawRegistrationUrl !== "https://your-registration-form-url"
+    ? rawRegistrationUrl
+    : "";
+
+export const event: EventConfig = {
+  name: "Prompt Wars",
+  organizer: "GDG NIT Andhra Pradesh",
+  description:
+    "A competitive prompt-engineering event hosted by GDG NIT Andhra Pradesh, where builders and problem-solvers put their AI prompting craft to the test.",
+  registrationUrl,
+  heroImage: {
+    src: "/images/gdg-nit-ap-campus.jpg",
+    alt: "Google Developer Groups On Campus · NIT Andhra Pradesh campus banner",
+  },
+
+  // Populate once confirmed by organizers:
+  // meta: {
+  //   date: "...",
+  //   time: "...",
+  //   venue: "...",
+  // },
+
+  about: {
+    heading: "What is Prompt Wars?",
+    lead: "Precision, structure, and creative problem-solving with modern AI.",
+    paragraphs: [
+      "Prompt Wars brings participants together to solve real-world challenges through structured prompt design, iteration, and critical evaluation.",
+      "Whether you are competing solo or with a team, the focus is on clear thinking, reliable outputs, and practical craft.",
+    ],
+    pillars: [
+      {
+        id: "design",
+        label: "Prompt Design",
+        title: "Structured & Clear Instructions",
+        description:
+          "Craft well-scoped prompts with clear constraints, context, and output formatting to guide model behavior reliably.",
+      },
+      {
+        id: "iterate",
+        label: "Iteration",
+        title: "Systematic Refinement",
+        description:
+          "Test edge cases, diagnose failure modes, and refine prompts step by step until outputs stay consistent.",
+      },
+      {
+        id: "evaluate",
+        label: "Evaluation",
+        title: "Critical Output Review",
+        description:
+          "Assess accuracy, completeness, and adherence to requirements rather than settling for the first plausible response.",
+      },
+    ],
+  },
+
+  problemStatements: {
+    heading: "Problem Statements",
+    statusLabel: "Coming Soon",
+    description:
+      "Challenge tracks and prompt-engineering problem statements are being finalized by GDG NIT Andhra Pradesh and will be published here soon.",
+  },
+
+  // Populate once competition format and rules are supplied:
+  // format: {
+  //   participationMode: "...",
+  //   rounds: [],
+  //   rules: [],
+  // },
+
+  prizes: {
+    tiers: [
+      {
+        place: "1st Place",
+        reward: "2-year VIP CodeCrafters membership",
+        teamReward: "2-year VIP CodeCrafters membership per member",
+      },
+      {
+        place: "2nd Place",
+        reward: "1-year VIP CodeCrafters membership",
+        teamReward: "1-year VIP CodeCrafters membership per member",
+      },
+      {
+        place: "3rd Place",
+        reward: "6-month VIP CodeCrafters membership",
+        teamReward: "6-month VIP CodeCrafters membership per member",
+      },
+    ],
+    note: "For team winners, each member receives a membership.",
+  },
+
+  // Populate once event timeline is confirmed:
+  // schedule: [],
+
+  sponsors: [
+    {
+      name: "CodeCrafters",
+      url: "https://codecrafters.io",
+      // Place the sponsor-supplied logo file in public/logos/ and set its path here:
+      // logoUrl: "/logos/codecrafters.svg",
+      tier: "Prize Sponsor",
+    },
+  ],
+
+  // Populate once FAQs are supplied:
+  // faqs: [],
+
+  register: {
+    heading: "Ready to compete?",
+    description:
+      "Registration is handled through our external event form. Reserve your spot to receive updates from GDG NIT Andhra Pradesh as schedule and format details are finalized.",
+    buttonLabel: "Register Now",
+    pendingLabel: "Registration Opening Soon",
+  },
+
+  // Populate once organizer contact and social links are confirmed:
+  // contact: {
+  //   email: "...",
+  //   socials: [],
+  // },
+};

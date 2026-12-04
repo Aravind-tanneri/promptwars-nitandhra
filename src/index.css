@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Offset anchor scroll targets beneath the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gdg-gradient {
+    background-image: linear-gradient(
+      90deg,
+      #34a853 0%,
+      #2b909a 25%,
+      #4285f4 50%,
+      #2b909a 75%,
+      #34a853 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gdg-gradient-shift 6s ease-in-out infinite;
+  }
+
+  .text-hero-gradient {
+    background-image: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #bae6fd 25%,
+      #a7f3d0 50%,
+      #fde68a 75%,
+      #ffffff 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gdg-gradient-shift 6s ease-in-out infinite;
+  }
+
+  .animate-gdg-float {
+    animation: gdg-float 4s ease-in-out infinite;
+  }
+
+  .animate-gdg-dot {
+    animation: gdg-dot-wave 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes gdg-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gdg-dot-wave {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes gdg-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
