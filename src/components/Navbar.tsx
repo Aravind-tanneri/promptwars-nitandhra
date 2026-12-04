@@ -52,20 +52,51 @@ export function Navbar({ items }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-        <a
-          href="#top"
-          className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-        >
-          <GdgLogo className="h-5 w-8 shrink-0" />
-          <div className="flex flex-col leading-tight">
-            <span className="text-gdg-gradient font-display text-base font-bold tracking-tight sm:text-lg">
-              {event.name}
-            </span>
-            <span className="text-[11px] font-medium text-slate-500">
-              {event.organizer}
-            </span>
-          </div>
-        </a>
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:gap-3"
+          >
+            <GdgLogo className="h-5 w-8 shrink-0" />
+            <div className="flex flex-col leading-tight">
+              <span className="text-gdg-gradient font-display text-base font-bold tracking-tight sm:text-lg">
+                {event.name}
+              </span>
+              <span className="text-[11px] font-medium text-slate-500">
+                {event.organizer}
+              </span>
+            </div>
+          </a>
+
+          {event.sponsors?.[0] ? (
+            <>
+              <span
+                className="text-sm font-semibold text-slate-400"
+                aria-hidden="true"
+              >
+                ×
+              </span>
+              <a
+                href={event.sponsors[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={event.sponsors[0].name}
+                className="inline-flex items-center rounded-md py-1 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+                <img
+                  src="/Black.svg"
+                  alt={event.sponsors[0].name}
+                  className="h-5 w-auto object-contain sm:hidden"
+                />
+                <img
+                  src="/Lockup-Horizontal-Dark.svg"
+                  alt={event.sponsors[0].name}
+                  className="hidden h-4 w-auto object-contain sm:block"
+                />
+              </a>
+            </>
+          ) : null}
+        </div>
 
         <nav
           aria-label="Primary navigation"
@@ -78,19 +109,21 @@ export function Navbar({ items }: NavbarProps) {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                className={`group relative py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
                   isActive
                     ? "text-blue-600"
-                    : "text-slate-600 hover:text-slate-950"
+                    : "text-slate-600 hover:text-blue-600"
                 }`}
               >
                 {item.label}
-                {isActive ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-blue-600"
-                  />
-                ) : null}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-blue-600 transition-transform duration-200 ${
+                    isActive
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </a>
             );
           })}

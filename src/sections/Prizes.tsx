@@ -116,18 +116,44 @@ export function Prizes() {
                       <p className="mt-2 text-sm text-slate-600">{tier.detail}</p>
                     ) : null}
                   </div>
+                  <img
+                    src="/Black.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-2 -right-2 h-16 w-auto opacity-[0.05] transition-opacity duration-200 group-hover:opacity-[0.09]"
+                  />
                 </div>
               </div>
             );
           })}
         </div>
 
-        {prizes.note ? (
-          <p className="mt-6 inline-flex items-center gap-2 text-sm text-slate-600">
-            <Info className="h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
-            <span>{prizes.note}</span>
-          </p>
-        ) : null}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {prizes.note ? (
+            <p className="inline-flex items-center gap-2 text-sm text-slate-600">
+              <Info className="h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+              <span>{prizes.note}</span>
+            </p>
+          ) : (
+            <span />
+          )}
+
+          {event.sponsors?.[0]?.logoUrl ? (
+            <a
+              href={event.sponsors[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <span>Sponsored by</span>
+              <img
+                src={event.sponsors[0].logoUrl}
+                alt={`${event.sponsors[0].name} logo`}
+                className="h-4 w-auto object-contain"
+              />
+            </a>
+          ) : null}
+        </div>
       </div>
     </section>
   );

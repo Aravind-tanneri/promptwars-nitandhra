@@ -46,11 +46,29 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 shadow-2xs backdrop-blur-xs">
-            <GdgLogo className="h-4 w-6" />
-            <span className="text-xs font-semibold tracking-wide text-slate-800">
-              {event.organizer}
-            </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 shadow-2xs backdrop-blur-xs">
+              <GdgLogo className="h-4 w-6" />
+              <span className="text-xs font-semibold tracking-wide text-slate-800">
+                {event.organizer}
+              </span>
+            </div>
+
+            {event.sponsors?.[0] ? (
+              <a
+                href={event.sponsors[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>Prizes by</span>
+                <img
+                  src="/Lockup-Horizontal-White.svg"
+                  alt={event.sponsors[0].name}
+                  className="h-3.5 w-auto object-contain"
+                />
+              </a>
+            ) : null}
           </div>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">

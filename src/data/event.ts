@@ -68,6 +68,8 @@ export interface SponsorItem {
    */
   logoUrl?: string;
   tier?: string;
+  description?: string;
+  highlights?: string[];
 }
 
 export interface FaqItem {
@@ -124,7 +126,7 @@ export const event: EventConfig = {
   name: "Prompt Wars",
   organizer: "GDG NIT Andhra Pradesh",
   description:
-    "A competitive prompt-engineering event hosted by GDG NIT Andhra Pradesh, where builders and problem-solvers put their AI prompting craft to the test.",
+    "A competitive prompt-engineering event hosted by GDG NIT Andhra Pradesh and sponsored by CodeCrafters, where builders and problem-solvers put their AI prompting craft to the test.",
   registrationUrl,
   heroImage: {
     src: "/images/gdg-nit-ap-campus.jpg",
@@ -212,9 +214,15 @@ export const event: EventConfig = {
     {
       name: "CodeCrafters",
       url: "https://codecrafters.io",
-      // Place the sponsor-supplied logo file in public/logos/ and set its path here:
-      // logoUrl: "/logos/codecrafters.svg",
+      logoUrl: "/Lockup-Horizontal-Dark.svg",
       tier: "Prize Sponsor",
+      description:
+        "The hardest programming challenges on the internet. Rebuild the tools you use every day with your own hands — recreate Redis, Git, SQLite, HTTP servers, Shells, Kafka, or Claude Code from scratch, in your language, in your IDE.",
+      highlights: [
+        "Backed by YC",
+        "First repo with 500K+ stars on GitHub",
+        "Sponsoring VIP memberships for 1st, 2nd & 3rd place",
+      ],
     },
   ],
 
@@ -224,7 +232,7 @@ export const event: EventConfig = {
   register: {
     heading: "Ready to compete?",
     description:
-      "Registration is handled through our external event form. Reserve your spot to receive updates from GDG NIT Andhra Pradesh as schedule and format details are finalized.",
+      "Registration is handled through our external event form. Reserve your spot for the competition, sponsored by CodeCrafters, and receive updates from GDG NIT Andhra Pradesh as schedule and format details are finalized.",
     buttonLabel: "Register Now",
     pendingLabel: "Registration Opening Soon",
   },
