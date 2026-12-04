@@ -80,19 +80,17 @@ export function Navbar({ items }: NavbarProps) {
                 href={event.sponsors[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={event.sponsors[0].name}
-                className="inline-flex items-center rounded-md py-1 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+                className="inline-flex items-center rounded-md py-1 text-sm font-bold tracking-tight text-slate-800 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
               >
-                <img
-                  src="/Black.svg"
-                  alt={event.sponsors[0].name}
-                  className="h-5 w-auto object-contain sm:hidden"
-                />
-                <img
-                  src="/Lockup-Horizontal-Dark.svg"
-                  alt={event.sponsors[0].name}
-                  className="hidden h-4 w-auto object-contain sm:block"
-                />
+                {event.sponsors[0].logoUrl ? (
+                  <img
+                    src={event.sponsors[0].logoUrl}
+                    alt={event.sponsors[0].name}
+                    className="h-4 w-auto object-contain"
+                  />
+                ) : (
+                  <span>{event.sponsors[0].name}</span>
+                )}
               </a>
             </>
           ) : null}

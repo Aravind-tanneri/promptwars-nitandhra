@@ -126,7 +126,7 @@ export const event: EventConfig = {
   name: "Prompt Wars",
   organizer: "GDG NIT Andhra Pradesh",
   description:
-    "A competitive prompt-engineering event hosted by GDG NIT Andhra Pradesh and sponsored by CodeCrafters, where builders and problem-solvers put their AI prompting craft to the test.",
+    "A competitive prompt-engineering event hosted by GDG NIT Andhra Pradesh and sponsored by dummy-sponser, where builders and problem-solvers put their AI prompting craft to the test.",
   registrationUrl,
   heroImage: {
     src: "/images/gdg-nit-ap-campus.jpg",
@@ -190,21 +190,24 @@ export const event: EventConfig = {
     tiers: [
       {
         place: "1st Place",
-        reward: "2-year VIP CodeCrafters membership",
-        teamReward: "2-year VIP CodeCrafters membership per member",
+        reward: "Dummy First Prize",
+        teamReward: "Dummy First Prize per member",
+        detail: "Sample grand prize placeholder",
       },
       {
         place: "2nd Place",
-        reward: "1-year VIP CodeCrafters membership",
-        teamReward: "1-year VIP CodeCrafters membership per member",
+        reward: "Dummy Second Prize",
+        teamReward: "Dummy Second Prize per member",
+        detail: "Sample runner-up prize placeholder",
       },
       {
         place: "3rd Place",
-        reward: "6-month VIP CodeCrafters membership",
-        teamReward: "6-month VIP CodeCrafters membership per member",
+        reward: "Dummy Third Prize",
+        teamReward: "Dummy Third Prize per member",
+        detail: "Sample third-place prize placeholder",
       },
     ],
-    note: "For team winners, each member receives a membership.",
+    note: "Sample prize note for team winners.",
   },
 
   // Populate once event timeline is confirmed:
@@ -212,16 +215,14 @@ export const event: EventConfig = {
 
   sponsors: [
     {
-      name: "CodeCrafters",
-      url: "https://codecrafters.io",
-      logoUrl: "/Lockup-Horizontal-Dark.svg",
+      name: "dummy-sponser",
+      url: "https://example.com",
       tier: "Prize Sponsor",
       description:
-        "The hardest programming challenges on the internet. Rebuild the tools you use every day with your own hands — recreate Redis, Git, SQLite, HTTP servers, Shells, Kafka, or Claude Code from scratch, in your language, in your IDE.",
+        "Sample sponsor description placeholder for previewing the sponsors section on the mock-sponser branch.",
       highlights: [
-        "Backed by YC",
-        "First repo with 500K+ stars on GitHub",
-        "Sponsoring VIP memberships for 1st, 2nd & 3rd place",
+        "Sponsoring dummy prizes for 1st, 2nd & 3rd place",
+        "Sample sponsor highlight placeholder",
       ],
     },
   ],
@@ -232,7 +233,7 @@ export const event: EventConfig = {
   register: {
     heading: "Ready to compete?",
     description:
-      "Registration is handled through our external event form. Reserve your spot for the competition, sponsored by CodeCrafters, and receive updates from GDG NIT Andhra Pradesh as schedule and format details are finalized.",
+      "Registration is handled through our external event form. Reserve your spot for the competition, sponsored by dummy-sponser, and receive updates from GDG NIT Andhra Pradesh as schedule and format details are finalized.",
     buttonLabel: "Register Now",
     pendingLabel: "Registration Opening Soon",
   },

@@ -62,11 +62,9 @@ export function Hero() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Prizes by</span>
-                <img
-                  src="/Lockup-Horizontal-White.svg"
-                  alt={event.sponsors[0].name}
-                  className="h-3.5 w-auto object-contain"
-                />
+                <span className="font-semibold text-white">
+                  {event.sponsors[0].name}
+                </span>
               </a>
             ) : null}
           </div>

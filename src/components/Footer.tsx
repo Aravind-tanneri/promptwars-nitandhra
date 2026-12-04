@@ -31,11 +31,9 @@ export function Footer() {
               className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               <span>Prize Sponsor:</span>
-              <img
-                src="/Wordmark-Dark.svg"
-                alt={event.sponsors[0].name}
-                className="h-3.5 w-auto object-contain"
-              />
+              <span className="font-semibold text-slate-900">
+                {event.sponsors[0].name}
+              </span>
             </a>
           ) : null}
           {hasContactInfo ? (
