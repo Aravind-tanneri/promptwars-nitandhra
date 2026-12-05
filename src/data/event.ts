@@ -23,12 +23,20 @@ export interface ProblemStatementItem {
   summary: string;
 }
 
+export interface ProblemStatementStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
 export interface ProblemStatementsData {
   heading: string;
   description: string;
   statusLabel: string;
   repoUrl?: string;
   repoLabel?: string;
+  repoHighlight?: string;
+  steps?: ProblemStatementStep[];
   items?: ProblemStatementItem[];
 }
 
@@ -117,12 +125,13 @@ export interface EventConfig {
   contact?: ContactData;
 }
 
+const DEFAULT_REGISTRATION_URL = "https://forms.gle/mVJSCwGJM89KLDuFA";
 const rawRegistrationUrl = import.meta.env.VITE_REGISTRATION_URL?.trim() ?? "";
 const registrationUrl =
   rawRegistrationUrl &&
   rawRegistrationUrl !== "https://your-registration-form-url"
     ? rawRegistrationUrl
-    : "";
+    : DEFAULT_REGISTRATION_URL;
 
 export const event: EventConfig = {
   name: "Prompt Wars",
@@ -177,9 +186,30 @@ export const event: EventConfig = {
     heading: "Problem Statements",
     statusLabel: "Present on D-Day",
     description:
-      "Pick any problem statement from the build-your-own-x repository and present your solution on D-day — 15 December, 5:00 PM onwards at MMM022.",
+      "Build from one of GitHub's most iconic open-source repositories — CodeCrafters' build-your-own-x (the first repo to surpass 500K+ stars on GitHub). Pick any real-world system from the collection, engineer it with prompts, and present your solution live on 15 December, 5:00 PM onwards at MMM022.",
     repoUrl: "https://github.com/codecrafters-io/build-your-own-x",
     repoLabel: "Browse build-your-own-x repo",
+    repoHighlight: "500K+ GitHub Stars",
+    steps: [
+      {
+        step: "01",
+        title: "Star the Repository",
+        description:
+          "Head to the build-your-own-x repository on GitHub and give it a star before diving into the challenges.",
+      },
+      {
+        step: "02",
+        title: "Explore & Recreate",
+        description:
+          "Browse the repo, pick a system to build—like an HTTP Server, Shell, Git, Redis, or SQLite—and recreate it using structured prompts and iteration.",
+      },
+      {
+        step: "03",
+        title: "Present How It Works",
+        description:
+          "Demo your project on 15 December, 5:00 PM onwards at MMM022, and walk through how it actually works under the hood.",
+      },
+    ],
   },
 
   // Populate once competition format and rules are supplied:
