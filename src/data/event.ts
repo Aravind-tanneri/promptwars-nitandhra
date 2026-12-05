@@ -27,6 +27,8 @@ export interface ProblemStatementsData {
   heading: string;
   description: string;
   statusLabel: string;
+  repoUrl?: string;
+  repoLabel?: string;
   items?: ProblemStatementItem[];
 }
 
@@ -133,12 +135,11 @@ export const event: EventConfig = {
     alt: "Google Developer Groups On Campus · NIT Andhra Pradesh campus banner",
   },
 
-  // Populate once confirmed by organizers:
-  // meta: {
-  //   date: "...",
-  //   time: "...",
-  //   venue: "...",
-  // },
+  meta: {
+    date: "15 December",
+    time: "5:00 PM onwards",
+    venue: "MMM022",
+  },
 
   about: {
     heading: "What is Prompt Wars?",
@@ -174,9 +175,11 @@ export const event: EventConfig = {
 
   problemStatements: {
     heading: "Problem Statements",
-    statusLabel: "Coming Soon",
+    statusLabel: "Present on D-Day",
     description:
-      "Challenge tracks and prompt-engineering problem statements are being finalized by GDG NIT Andhra Pradesh and will be published here soon.",
+      "Pick any problem statement from the build-your-own-x repository and present your solution on D-day — 15 December, 5:00 PM onwards at MMM022.",
+    repoUrl: "https://github.com/codecrafters-io/build-your-own-x",
+    repoLabel: "Browse build-your-own-x repo",
   },
 
   // Populate once competition format and rules are supplied:
