@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Award, Info, Trophy, User, Users } from "lucide-react";
+import { Award, Check, Info, Trophy, User, Users } from "lucide-react";
 import { event } from "../data/event";
 import { SectionHeading } from "../components/SectionHeading";
 
@@ -113,7 +113,15 @@ export function Prizes() {
                       {displayedReward}
                     </h3>
                     {tier.detail ? (
-                      <p className="mt-2 text-sm text-slate-600">{tier.detail}</p>
+                      <p
+                        className={`mt-3 inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-semibold ${
+                          isFirst
+                            ? "border-amber-200 bg-amber-50 text-amber-900"
+                            : "border-slate-200 bg-slate-50 text-slate-700"
+                        }`}
+                      >
+                        {tier.detail}
+                      </p>
                     ) : null}
                   </div>
                   <img
@@ -127,6 +135,56 @@ export function Prizes() {
             );
           })}
         </div>
+
+        {prizes.membershipPerks && prizes.membershipPerks.items.length > 0 ? (
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-7">
+            <div className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
+                {prizes.membershipPerks.heading.includes(
+                  "CodeCrafters Membership"
+                ) ? (
+                  <>
+                    {
+                      prizes.membershipPerks.heading.split(
+                        "CodeCrafters Membership"
+                      )[0]
+                    }
+                    <span className="text-gdg-gradient">
+                      CodeCrafters Membership
+                    </span>
+                    {prizes.membershipPerks.heading
+                      .split("CodeCrafters Membership")
+                      .slice(1)
+                      .join("CodeCrafters Membership")}
+                  </>
+                ) : (
+                  prizes.membershipPerks.heading
+                )}
+              </h3>
+              {prizes.membershipPerks.subtitle ? (
+                <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">
+                  {prizes.membershipPerks.subtitle}
+                </span>
+              ) : null}
+            </div>
+            <ul className="mt-5 grid gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {prizes.membershipPerks.items.map((perk) => (
+                <li
+                  key={perk}
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{perk}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           {prizes.note ? (

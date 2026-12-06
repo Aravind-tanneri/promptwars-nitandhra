@@ -58,9 +58,16 @@ export interface PrizeTier {
   detail?: string;
 }
 
+export interface MembershipPerksData {
+  heading: string;
+  subtitle?: string;
+  items: string[];
+}
+
 export interface PrizesSectionData {
   tiers: PrizeTier[];
   note?: string;
+  membershipPerks?: MembershipPerksData;
 }
 
 export interface ScheduleItem {
@@ -225,19 +232,34 @@ export const event: EventConfig = {
         place: "1st Place",
         reward: "2-year VIP CodeCrafters membership",
         teamReward: "2-year VIP CodeCrafters membership per member",
+        detail: "+ Hoodie, Cap & Badge",
       },
       {
         place: "2nd Place",
         reward: "1-year VIP CodeCrafters membership",
         teamReward: "1-year VIP CodeCrafters membership per member",
+        detail: "+ T-Shirt",
       },
       {
         place: "3rd Place",
         reward: "6-month VIP CodeCrafters membership",
         teamReward: "6-month VIP CodeCrafters membership per member",
+        detail: "+ T-Shirt",
       },
     ],
     note: "For team winners, each member receives a membership.",
+    membershipPerks: {
+      heading: "What's included in a CodeCrafters Membership",
+      subtitle: "",
+      items: [
+        "No limits on content",
+        "Turbo tests: instant feedback",
+        "Code examples",
+        "Anonymous mode",
+        "Over $1,000 in perks",
+        "Priority support",
+      ],
+    },
   },
 
   // Populate once event timeline is confirmed:
